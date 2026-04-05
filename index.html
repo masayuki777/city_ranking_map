@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<title>住みたい街ランキング 2026 首都圏版 マップ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<!-- Leaflet CSS インライン埋め込み（CDN不要） -->
+<style>
+/* Leaflet core CSS */
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:transparent}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer,.leaflet-container .leaflet-tile{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}.leaflet-zoom-anim .leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-animated.leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-popup-pane,.leaflet-control{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-image-layer,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-marker-icon.leaflet-interactive,.leaflet-image-layer.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a.leaflet-active{outline:2px solid orange}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:Helvetica Neue,Arial,Helvetica,sans-serif;font-size:.75rem;font-size:12px;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:black}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:hover,.leaflet-bar a:focus{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in{font-size:22px}.leaflet-touch .leaflet-control-zoom-out{font-size:20px}.leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:hover,.leaflet-control-attribution a:focus{text-decoration:underline}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:#fff;background:rgba(255,255,255,.5)}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar{box-shadow:none}.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;min-height:1px}.leaflet-popup-content p{margin:17px 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:white;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:transparent}.leaflet-container a.leaflet-popup-close-button:hover,.leaflet-container a.leaflet-popup-close-button:focus{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;-ms-filter:"progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";filter:progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)}.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-top:before,.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{position:absolute;pointer-events:none;border:6px solid transparent;background:transparent;content:""}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left:before{right:0;margin-right:-12px;top:50%;margin-top:-6px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;top:50%;margin-top:-6px;border-right-color:#fff}
+
+/* App styles — オレンジテーマ */
+:root{
+  --orange:#F5720A;      /* メインオレンジ */
+  --orange-dark:#C45A00; /* 濃いオレンジ（ホバー等） */
+  --orange-light:#FF9340;/* 明るいオレンジ */
+  --cream:#FFF8F0;       /* 温かみのあるクリーム */
+  --ink:#2D1A00;         /* 深いこげ茶 */
+  --gray:#9A8070;
+  --gold:#E8A020;        /* アンバーゴールド */
+  --panel:#FFFBF6;
+  --hh:48px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{font-family:'Noto Sans JP',sans-serif;background:var(--cream);color:var(--ink);height:100%;overflow:hidden;overscroll-behavior:none}
+header{position:fixed;top:0;left:0;right:0;height:var(--hh);background:#fff;border-bottom:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 16px 10px 8px;z-index:1000;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--orange)}
+header::before{content:'';position:absolute;bottom:3px;left:0;right:0;height:3px;background:#FFD9B3}
+.hleft{display:flex;align-items:baseline;gap:10px;overflow:hidden}
+.hbrand{font-family:'Noto Sans JP',sans-serif;font-size:18px;color:var(--orange);letter-spacing:2px;flex-shrink:0}
+.htitle{font-size:19px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden}
+.hyear{font-family:'Noto Sans JP',sans-serif;font-size:19px;color:var(--orange);letter-spacing:2px;flex-shrink:0;font-weight:900}
+.hmeta{font-size:10px;color:var(--gray);text-align:right;line-height:1.5;display:none;flex-shrink:0}
+#map{position:fixed;top:var(--hh);left:0;right:0;bottom:0;z-index:1}
+.stats-bar{position:fixed;top:calc(var(--hh)+10px);left:50%;transform:translateX(-50%);background:rgba(45,26,0,.90);color:#fff;border-radius:30px;padding:6px 16px;display:flex;gap:18px;z-index:500;backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
+.snum{font-family:'Noto Sans JP',sans-serif;font-size:16px;color:var(--gold);display:block;line-height:1}
+.slbl{font-size:8px;color:rgba(255,255,255,.45);text-transform:uppercase}
+.legend{position:fixed;bottom:90px;right:10px;background:rgba(255,251,246,.96);border:1px solid rgba(200,120,0,.15);border-radius:10px;padding:8px 12px;z-index:500;box-shadow:0 4px 16px rgba(0,0,0,.1);pointer-events:auto;min-width:90px;opacity:0;transition:opacity .3s}
+.ltitle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;user-select:none}
+.ltitle{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);font-weight:500}
+.ltoggle{font-size:9px;color:var(--gray);transition:transform .25s}
+.ltoggle.closed{transform:rotate(180deg)}
+.legend-body{margin-top:6px;overflow:hidden;transition:max-height .3s ease, opacity .3s ease;max-height:200px;opacity:1}
+.legend-body.hidden{max-height:0;opacity:0;margin-top:0}
+.litem{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:10px}
+.ldot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.toggle-btn{position:fixed;bottom:52px;left:50%;transform:translateX(-50%);z-index:600;background:var(--orange);color:#fff;border:none;border-radius:30px;padding:13px 28px;font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 18px rgba(245,114,10,.5);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ticon{font-size:12px;transition:transform .3s;display:inline-block}
+.ticon.open{transform:rotate(180deg)}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:540;opacity:0;pointer-events:none;transition:opacity .3s}
+.backdrop.visible{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;height:88vh;background:var(--panel);border-radius:20px 20px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.2);z-index:550;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.sheet.visible{transform:translateY(0)}
+.shandle-wrap{padding:10px 0 0;display:flex;flex-direction:column;align-items:center;flex-shrink:0;background:#fff;border-radius:20px 20px 0 0}
+.shandle{width:40px;height:4px;background:rgba(0,0,0,.12);border-radius:2px;margin-bottom:8px}
+.pc-shdr{display:none;padding:16px 20px 14px;background:#fff;flex-shrink:0;border-bottom:2px solid var(--orange)}
+.pc-shdr{display:none}
+.shdr{width:100%;padding:0 16px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(200,120,0,.1);flex-shrink:0;background:#fff}
+.shtitle{font-size:14px;font-weight:700}
+.shsub{font-size:11px;color:var(--gray);font-weight:300;margin-top:2px}
+.shclose{background:rgba(0,0,0,.07);border:none;border-radius:50%;width:28px;height:28px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray)}
+.filter-bar{padding:10px 14px;border-bottom:1px solid rgba(200,120,0,.08);display:flex;gap:8px;flex-shrink:0}
+.filter-count-bar{padding:6px 16px 8px;display:flex;align-items:center;gap:4px;flex-shrink:0;border-bottom:1px solid rgba(200,120,0,.08);background:rgba(245,114,10,.04)}
+.filter-count-label{font-size:14px;color:var(--gray)}
+.filter-count-num{font-size:14px;font-weight:700;color:var(--orange);display:inline-block}
+.fbtn{flex:1;padding:7px 0;border:1.5px solid rgba(200,120,0,.25);border-radius:20px;background:transparent;font-size:12px;font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:all .2s;color:var(--gray)}
+.fbtn.active{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.rlist{flex:1;overflow-y:auto;padding:6px 0;-webkit-overflow-scrolling:touch}
+.rlist-header{padding:14px 16px 12px;border-top:2px solid var(--orange);display:flex;align-items:baseline;gap:8px;flex-shrink:0;background:#fff}
+.filter-count-bar{padding:6px 16px 8px;background:var(--panel);flex-shrink:0;border-bottom:1px solid rgba(200,120,0,.1)}
+.filter-count-label{font-size:14px;color:var(--gray)}
+.filter-count-num{font-size:14px;font-weight:700;color:var(--orange);display:inline-block}
+.rlist-title{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.filter-count-bar{padding:6px 16px 8px;background:var(--panel);flex-shrink:0;border-bottom:1px solid rgba(200,120,0,.1)}
+.filter-count-label{font-size:14px;color:var(--gray)}
+.filter-count-num{font-size:14px;font-weight:700;color:var(--orange);display:inline-block}
+.rlist::-webkit-scrollbar{width:3px}
+.rlist::-webkit-scrollbar-thumb{background:rgba(200,120,0,.15);border-radius:2px}
+.ritem{display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer;transition:background .15s;border-left:3px solid transparent}
+.ritem:active{background:rgba(245,114,10,.05)}
+.ritem.active{background:rgba(245,114,10,.08);border-left-color:var(--orange)}
+.rbadge{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans JP',sans-serif;font-size:15px}
+.rb1{background:#E8A020;color:#fff;box-shadow:0 2px 8px rgba(232,160,32,.5)}
+.rb2{background:#9BA5AD;color:#fff}
+.rb3{background:#C07444;color:#fff}
+.rb10{background:#F5720A;color:#fff}
+.rb30{background:#FFAA60;color:rgba(80,40,0,.85);font-size:13px}
+.rbr{background:#696969;color:#fff;font-size:12px}
+.rinfo{flex:1;min-width:0}
+.rname{font-size:14px;font-weight:700;margin-bottom:2px}
+.rline{font-size:10px;color:var(--gray);font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbwrap{display:flex;align-items:center;gap:6px;margin-top:5px}
+.sbar{flex:1;height:3px;background:rgba(0,0,0,.07);border-radius:2px;overflow:hidden}
+.sbarfill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--orange-light),var(--orange))}
+.sval{font-size:11px;font-weight:700;color:var(--orange);min-width:34px;text-align:right}
+.leaflet-popup-content-wrapper{border-radius:12px;border:none;box-shadow:0 10px 36px rgba(0,0,0,.2);padding:0;overflow:hidden}
+.leaflet-popup-content{margin:0;width:230px!important}
+.leaflet-popup-tip-container{margin-top:-1px}
+.popup-inner{font-family:'Noto Sans JP',sans-serif}
+.popup-head{padding:12px 14px;display:flex;align-items:center;gap:10px}
+.popup-rank{font-family:'Noto Sans JP',sans-serif;font-size:26px;line-height:1;color:rgba(255,255,255,.55);min-width:36px}
+.popup-station{font-size:17px;font-weight:900;color:#fff;line-height:1.2}
+.popup-line{font-size:10px;color:rgba(255,255,255,.7);margin-top:2px}
+.popup-body{padding:10px 14px 12px;background:var(--cream)}
+.popup-score-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-bottom:3px}
+.popup-score-big{font-family:'Noto Sans JP',sans-serif;font-size:32px;letter-spacing:2px;color:var(--orange);line-height:1}
+.popup-score-unit{font-size:11px;color:var(--gray);margin-left:3px}
+@media(min-width:768px){
+  :root{--hh:52px;--sw:360px}
+  .toggle-btn{display:none!important}
+  .backdrop{display:none!important}
+  .shandle-wrap{display:none}
+  .pc-shdr{display:block!important}
+  .shclose{display:none}
+  .hmeta{display:block!important;align-self:flex-end}
+  .htitle{font-size:24px}
+  .hyear{font-size:24px}
+  .sheet{position:fixed!important;left:0!important;top:var(--hh)!important;bottom:0!important;right:auto!important;width:var(--sw);height:auto!important;border-radius:0!important;transform:none!important;box-shadow:4px 0 20px rgba(245,114,10,.2), 2px 0 8px rgba(0,0,0,.12);border-right:2px solid rgba(245,114,10,.3);transition:transform .3s cubic-bezier(.4,0,.2,1)!important}
+  .sheet.sidebar-closed{transform:translateX(-100%)!important}
+  .shdr{background:#fff;padding:16px 20px 14px;border-bottom:2px solid var(--orange)}
+  .shtitle{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .shsub{color:var(--gray)}
+  /* ② ランキング一覧ヘッダーの高さを絞り込みと同じに */
+  .rlist-header{background:#fff;border-top:2px solid var(--orange);padding:16px 20px 14px}
+  .rlist-title{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .rlist-sub{color:var(--gray)}
+  /* ① フィルターボタンの横幅ゆとり */
+  .filter-bar{padding:10px 14px;gap:6px}
+  .fbtn{padding:7px 4px;font-size:11px;white-space:nowrap}
+  #map{left:var(--sw);right:0;transition:left .3s cubic-bezier(.4,0,.2,1)}
+  #map.sidebar-closed{left:0!important}
+  .legend{bottom:90px;right:10px}
+  .stats-bar{left:calc(var(--sw) + 50%);transform:translateX(-50%);transition:left .3s cubic-bezier(.4,0,.2,1)}
+  .stats-bar.sidebar-closed{left:50%}
+  .sidebar-toggle{display:flex!important}
+}
+.sidebar-toggle{
+  display:none;
+  position:fixed;
+  top:calc(var(--hh) + 12px);
+  left:12px;
+  z-index:600;
+  width:32px;height:32px;
+  background:#fff;
+  border:1.5px solid rgba(245,114,10,.35);
+  border-radius:8px;
+  cursor:pointer;
+  align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(245,114,10,.2), 0 2px 6px rgba(0,0,0,.12);
+  transition:left .3s cubic-bezier(.4,0,.2,1), background .15s;
+}
+.sidebar-toggle:hover{background:#FFF3E8}
+.sidebar-toggle svg{width:16px;height:16px;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;transition:transform .3s}
+.sidebar-toggle.open{left:calc(var(--sw) + 12px)}
+@media(max-width:480px){.htitle{font-size:19px}.hyear{font-size:19px}}
+@media(max-width:767px){
+  :root{--hh:66px}
+  header{flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 16px 10px 8px;gap:7px}
+  .hmeta{display:block!important;font-size:9px;text-align:left;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+}
+.pref-tooltip{background:rgba(26,18,8,.8);color:#fff;border:none;border-radius:6px;font-size:11px;font-family:'Noto Sans JP',sans-serif;padding:3px 8px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.leaflet-right .leaflet-control{margin-right:10px}
+.leaflet-bottom.leaflet-right .leaflet-control-zoom{margin-bottom:10px}
+/* ★ お気に入りボタン */
+.fav-btn{background:none;border:none;cursor:pointer;font-size:18px;line-height:1;padding:2px 4px;color:#ddd;transition:color .2s,transform .2s,text-shadow .2s;flex-shrink:0}
+.fav-btn:hover{color:#FFD700;transform:scale(1.2)}
+.fav-btn.active{color:#FFD700;text-shadow:0 0 8px rgba(255,215,0,0.8);transform:scale(1.15)}
+.fbtn.fav-filter{font-size:15px;letter-spacing:0}
+/* ★マーカー用 */
+.star-marker{display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 5px rgba(255,215,0,1)) drop-shadow(0 2px 4px rgba(0,0,0,0.5));cursor:pointer}
+/* ★お気に入りアニメーション */
+@keyframes fav-pop{0%{transform:scale(1)}20%{transform:scale(1.9) rotate(-15deg)}55%{transform:scale(.85) rotate(8deg)}75%{transform:scale(1.25) rotate(-4deg)}100%{transform:scale(1.15)}}
+@keyframes fav-unpop{0%{transform:scale(1.15)}40%{transform:scale(.5) rotate(12deg)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.fav-pop{animation:fav-pop .42s cubic-bezier(.36,.07,.19,.97) both}
+.fav-unpop{animation:fav-unpop .32s ease both}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hleft">
+    <span class="htitle">住みたい街ランキング 首都圏版</span>
+    <span class="hyear">2026</span>
+  </div>
+  <div class="hmeta">出典：SUUMO住みたい街ランキング2026 首都圏版（リクルート）</div>
+</header>
+
+<!-- デスクトップ用サイドバー開閉ボタン -->
+<button class="sidebar-toggle open" id="sidebarToggle" onclick="toggleSidebar()" title="リストを開閉">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+
+<div id="map" style="left:0"></div>
+
+<div class="stats-bar">
+  <div style="text-align:center"><span class="snum">50</span><span class="slbl">Stations</span></div>
+  <div style="text-align:center"><span class="snum">9年連続</span><span class="slbl">1位：横浜</span></div>
+</div>
+
+<div class="legend" id="legend">
+  <div class="ltitle-row" onclick="toggleLegend()">
+    <span class="ltitle">RANK</span>
+    <span class="ltoggle" id="ltoggle">▲</span>
+  </div>
+  <div class="legend-body" id="legendBody">
+    <div class="litem"><div class="ldot" style="background:#E8A020"></div>1位</div>
+    <div class="litem"><div class="ldot" style="background:#9BA5AD"></div>2位</div>
+    <div class="litem"><div class="ldot" style="background:#C07444"></div>3位</div>
+    <div class="litem"><div class="ldot" style="background:#F5720A"></div>4〜10位</div>
+    <div class="litem"><div class="ldot" style="background:#FFAA60"></div>11〜30位</div>
+    <div class="litem"><div class="ldot" style="background:#696969"></div>31〜100位</div>
+  </div>
+</div>
+
+<div class="backdrop" id="backdrop" onclick="closeSheet()"></div>
+
+<div class="sheet" id="sheet">
+  <!-- PC専用ヘッダー -->
+  <div class="pc-shdr">
+    <div style="display:flex;align-items:baseline;gap:10px">
+      <div class="shtitle">絞り込み</div>
+      <div class="shsub">条件を選択してマップに反映</div>
+    </div>
+  </div>
+  <!-- スマホ用ハンドル＋ヘッダー -->
+  <div class="shandle-wrap">
+    <div class="shandle"></div>
+    <div class="shdr">
+      <div style="display:flex;align-items:baseline;gap:8px"><div class="shtitle">絞り込み</div><div class="shsub">条件を選択してマップに反映</div></div>
+      <button class="shclose" onclick="closeSheet()">✕</button>
+    </div>
+  </div>
+  <div class="filter-bar">
+    <button class="fbtn active" onclick="filterList('all',this)">全て</button>
+    <button class="fbtn" onclick="filterList('top10',this)">TOP 10</button>
+    <button class="fbtn" onclick="filterList('top30',this)">TOP 30</button>
+    <button class="fbtn fav-filter" id="favFilterBtn" onclick="filterList('fav',this)">★</button>
+  </div>
+  <div class="filter-bar" style="padding-top:6px">
+    <button class="fbtn pref active" onclick="filterPref('all',this)">全都県</button>
+    <button class="fbtn pref" onclick="filterPref('東京都',this)">東京</button>
+    <button class="fbtn pref" onclick="filterPref('神奈川県',this)">神奈川</button>
+    <button class="fbtn pref" onclick="filterPref('埼玉県',this)">埼玉</button>
+    <button class="fbtn pref" onclick="filterPref('千葉県',this)">千葉</button>
+    <button class="fbtn pref" onclick="filterPref('茨城県',this)">茨城</button>
+  </div>
+  <div class="filter-count-bar">
+    <span class="filter-count-label">該当：</span><span id="rlistCount" class="filter-count-num"></span>
+  </div>
+  <!-- ランキング一覧ラベル -->
+  <div class="rlist-header">
+    <span class="rlist-title">ランキング一覧</span>
+  </div>
+  <div class="rlist" id="rlist"></div>
+</div>
+
+<button class="toggle-btn" id="toggleBtn" onclick="toggleSheet()">
+  <span class="ticon" id="ticon">▲</span>
+  <span id="tlabel">絞り込み・ランキングを見る</span>
+</button>
+
+<!-- Leaflet JS (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const stations = [
+  {rank:1, name:"横浜",            line:"JR京浜東北線",       score:1657,lat:35.466111,lng:139.6225,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/yokohama_nishi_ku_yokohama-eki/"},
+  {rank:2, name:"大宮",            line:"JR京浜東北線",       score:1041,lat:35.906278,lng:139.623833,pref:"埼玉県",url:"https://sumaity.com/chintai/saitama_eki/saitama_omiya_ku_omiya-eki/"},
+  {rank:3, name:"吉祥寺",          line:"JR中央線",           score:846, lat:35.703056,lng:139.58,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/musashino_kichijoji-eki/"},
+  {rank:4, name:"恵比寿",          line:"JR山手線",           score:794, lat:35.646692,lng:139.710108,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/shibuya_ku_ebisu-eki/"},
+  {rank:5, name:"東京",            line:"JR山手線",           score:744, lat:35.680833,lng:139.766944,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/chiyoda_ku_tokyo-eki/"},
+  {rank:6, name:"池袋",            line:"JR山手線",           score:701, lat:35.730278,lng:139.711389,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/toshima_ku_ikebukuro-eki/"},
+  {rank:7, name:"品川",            line:"JR山手線",           score:612, lat:35.628611,lng:139.739167,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/minato_ku_shinagawa-eki/"},
+  {rank:8, name:"新宿",            line:"JR山手線",           score:599, lat:35.690833,lng:139.700278,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/shinjuku_ku_shinjuku-eki/"},
+  {rank:9, name:"目黒",            line:"JR山手線",           score:588, lat:35.634028,lng:139.715833,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/shinagawa_ku_meguro-eki/"},
+  {rank:10,name:"渋谷",            line:"JR山手線",           score:540, lat:35.658514,lng:139.701331,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/shibuya_ku_shibuya-eki/"},
+  {rank:11,name:"浦和",            line:"JR京浜東北線",       score:538, lat:35.858481,lng:139.657086,pref:"埼玉県",url:"https://sumaity.com/chintai/saitama_eki/saitama_urawa_ku_urawa-eki/"},
+  {rank:12,name:"船橋",            line:"JR総武線",           score:502, lat:35.701744,lng:139.985228,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/funabashi_funabashi-eki/"},
+  {rank:13,name:"武蔵小杉",        line:"東急東横線",         score:501, lat:35.576667,lng:139.659444,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/kawasaki_nakahara_ku_musashikosugi-eki/"},
+  {rank:14,name:"鎌倉",            line:"江ノ島電鉄線",       score:470, lat:35.319028,lng:139.550417,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/kamakura_kamakura-eki/"},
+  {rank:15,name:"舞浜",            line:"JR京葉線",           score:459, lat:35.636306,lng:139.883333,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/urayasu_maihama-eki/"},
+  {rank:16,name:"流山おおたかの森",line:"つくばエクスプレス", score:453, lat:35.871778,lng:139.925,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/nagareyama_nagareyamaotakanomori-eki/"},
+  {rank:17,name:"立川",            line:"JR中央線",           score:418, lat:35.697889,lng:139.413944,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/tachikawa_tachikawa-eki/"},
+  {rank:18,name:"中野",            line:"JR中央線",           score:404, lat:35.705833,lng:139.665556,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/nakano_ku_nakano-eki/"},
+  {rank:19,name:"さいたま新都心",  line:"JR京浜東北線",       score:401, lat:35.893889,lng:139.633611,pref:"埼玉県",url:"https://sumaity.com/chintai/saitama_eki/saitama_omiya_ku_saitamashintoshin-eki/"},
+  {rank:20,name:"北千住",          line:"東京メトロ千代田線", score:394, lat:35.749406,lng:139.805103,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/adachi_ku_kitasenju-eki/"},
+  {rank:21,name:"柏",              line:"JR常磐線",           score:392, lat:35.8623,lng:139.9713,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/kashiwa_kashiwa-eki/"},
+  {rank:22,name:"桜木町",          line:"JR京浜東北線",       score:384, lat:35.450917,lng:139.631056,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/yokohama_naka_ku_sakuragicho-eki/"},
+  {rank:23,name:"中目黒",          line:"東急東横線",         score:379, lat:35.644306,lng:139.699186,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/meguro_ku_nakameguro-eki/"},
+  {rank:24,name:"つくば",          line:"つくばエクスプレス", score:378, lat:36.082767,lng:140.111411,pref:"茨城県",url:"https://sumaity.com/chintai/ibaraki_eki/tsukuba_tsukuba-eki/"},
+  {rank:25,name:"表参道",          line:"東京メトロ銀座線",   score:370, lat:35.665148,lng:139.712521,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/minato_ku_omotesando-eki/"},
+  {rank:26,name:"有楽町",          line:"JR山手線",           score:353, lat:35.674878,lng:139.763647,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/chiyoda_ku_yurakucho-eki/"},
+  {rank:27,name:"川崎",            line:"JR京浜東北線",       score:336, lat:35.531389,lng:139.696944,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/kawasaki_saiwai_ku_kawasaki-eki/"},
+  {rank:28,name:"川越",            line:"東武東上線",         score:334, lat:35.906944,lng:139.482778,pref:"埼玉県",url:"https://sumaity.com/chintai/saitama_eki/kawagoe_kawagoe-eki/"},
+  {rank:29,name:"みなとみらい",    line:"みなとみらい線",     score:320, lat:35.457925,lng:139.632314,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/yokohama_nishi_ku_minatomirai-eki/"},
+  {rank:30,name:"所沢",            line:"西武池袋線",         score:319, lat:35.787,lng:139.473,pref:"埼玉県",url:"https://sumaity.com/chintai/saitama_eki/tokorozawa_tokorozawa-eki/"},
+  {rank:31,name:"和光市",          line:"東京メトロ有楽町線", score:318, lat:35.788406,lng:139.612886,pref:"埼玉県",url:"https://sumaity.com/chintai/saitama_eki/wako_wakoshi-eki/"},
+  {rank:32,name:"藤沢",            line:"JR東海道本線",       score:316, lat:35.338889,lng:139.487222,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/fujisawa_fujisawa-eki/"},
+  {rank:33,name:"海老名",          line:"小田急小田原線",     score:296, lat:35.452778,lng:139.390833,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/ebina_ebina-eki/"},
+  {rank:34,name:"上野",            line:"JR山手線",           score:293, lat:35.713889,lng:139.777222,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/taito_ku_ueno-eki/"},
+  {rank:34,name:"荻窪",            line:"JR中央線",           score:293, lat:35.704639,lng:139.62,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/suginami_ku_ogikubo-eki/"},
+  {rank:36,name:"三鷹",            line:"JR中央線",           score:290, lat:35.702778,lng:139.560833,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/mitaka_mitaka-eki/"},
+  {rank:37,name:"自由が丘",        line:"東急東横線",         score:289, lat:35.6075,lng:139.668889,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/meguro_ku_jiyugaoka-eki/"},
+  {rank:38,name:"秋葉原",          line:"JR山手線",           score:282, lat:35.698333,lng:139.773056,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/chiyoda_ku_akihabara-eki/"},
+  {rank:39,name:"練馬",            line:"西武池袋線",         score:279, lat:35.737863,lng:139.654086,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/nerima_ku_nerima-eki/"},
+  {rank:40,name:"新浦安",          line:"JR京葉線",           score:274, lat:35.649444,lng:139.912389,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/urayasu_shinurayasu-eki/"},
+  {rank:41,name:"浦安",            line:"東京メトロ東西線",   score:264, lat:35.665833,lng:139.892917,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/urayasu_urayasu-eki/"},
+  {rank:42,name:"千葉",            line:"JR総武線",           score:257, lat:35.613056,lng:140.113889,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/chiba_chuo_ku_chiba-eki/"},
+  {rank:43,name:"大船",            line:"JR東海道本線",       score:253, lat:35.353611,lng:139.531111,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/kamakura_ofuna-eki/"},
+  {rank:43,name:"代々木上原",      line:"東京メトロ千代田線", score:253, lat:35.669028,lng:139.679722,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/shibuya_ku_yoyogiuehara-eki/"},
+  {rank:45,name:"二子玉川",        line:"東急田園都市線",     score:252, lat:35.611582,lng:139.626778,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/setagaya_ku_futakotamagawa-eki/"},
+  {rank:46,name:"三軒茶屋",        line:"東急田園都市線",     score:247, lat:35.6435,lng:139.671167,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/setagaya_ku_sangenjaya-eki/"},
+  {rank:47,name:"津田沼",          line:"JR総武線",           score:244, lat:35.691111,lng:140.020556,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/narashino_tsudanuma-eki/"},
+  {rank:48,name:"銀座",            line:"東京メトロ銀座線",   score:243, lat:35.671231,lng:139.765,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/chuo_ku_ginza-eki/"},
+  {rank:49,name:"赤羽",            line:"JR京浜東北線",       score:238, lat:35.778056,lng:139.720833,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/kita_ku_akabane-eki/"},
+  {rank:49,name:"市川",            line:"JR総武線",           score:238, lat:35.729128,lng:139.9077,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/ichikawa_ichikawa-eki/"},
+  // 51〜100位
+  {rank:51, name:"清澄白河",       line:"東京メトロ半蔵門線",           score:236, lat:35.6823,lng:139.7987,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/koto_ku_kiyosumishirakawa-eki/"},
+  {rank:52, name:"豊洲",           line:"東京メトロ有楽町線",           score:230, lat:35.654994,lng:139.796078,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/koto_ku_toyosu-eki/"},
+  {rank:53, name:"武蔵浦和",       line:"JR埼京線",                     score:227, lat:35.846114,lng:139.647967,pref:"埼玉県",url:"https://sumaity.com/chintai/saitama_eki/saitama_minami_ku_musashiurawa-eki/"},
+  {rank:54, name:"守谷",           line:"つくばエクスプレス",           score:222, lat:35.950687,lng:139.992197,pref:"茨城県",url:"https://sumaity.com/chintai/ibaraki_eki/moriya_moriya-eki/"},
+  {rank:55, name:"下北沢",         line:"小田急線",                     score:221, lat:35.661389,lng:139.6675,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/setagaya_ku_shimokitazawa-eki/"},
+  {rank:56, name:"新横浜",         line:"JR横浜線",                     score:220, lat:35.506806,lng:139.616944,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/yokohama_kohoku_ku_shinyokohama-eki/"},
+  {rank:57, name:"辻堂",           line:"JR東海道本線",                 score:219, lat:35.336667,lng:139.446944,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/fujisawa_tsujido-eki/"},
+  {rank:58, name:"西船橋",         line:"JR総武線",                     score:218, lat:35.707,lng:139.959,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/funabashi_nishifunabashi-eki/"},
+  {rank:59, name:"飯田橋",         line:"東京メトロ東西線/有楽町線",   score:213, lat:35.702056,lng:139.745,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/shinjuku_ku_iidabashi-eki/"},
+  {rank:59, name:"茅ケ崎",         line:"JR東海道本線",                 score:213, lat:35.330278,lng:139.406667,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/chigasaki_chigasaki-eki/"},
+  {rank:61, name:"本八幡",         line:"JR総武線",                     score:210, lat:35.720833,lng:139.927361,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/ichikawa_motoyawata-eki/"},
+  {rank:62, name:"水戸",           line:"JR常磐線",                     score:209, lat:36.370903,lng:140.475933,pref:"茨城県",url:"https://sumaity.com/chintai/ibaraki_eki/mito_mito-eki/"},
+  {rank:63, name:"海浜幕張",       line:"JR京葉線",                     score:207, lat:35.648333,lng:140.041861,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/chiba_mihama_ku_kaihimmakuhari-eki/"},
+  {rank:63, name:"田町",           line:"JR山手線",                     score:207, lat:35.645722,lng:139.747583,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/minato_ku_tamachi-eki/"},
+  {rank:65, name:"古河",           line:"JR宇都宮線",                   score:204, lat:36.194733,lng:139.709542,pref:"茨城県",url:"https://sumaity.com/chintai/ibaraki_eki/koga_koga-eki/"},
+  {rank:65, name:"調布",           line:"京王線",                       score:204, lat:35.651861,lng:139.544389,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/chofu_chofu-eki/"},
+  {rank:67, name:"松戸",           line:"JR常磐線",                     score:203, lat:35.7843,lng:139.9007,pref:"千葉県",url:"https://sumaity.com/chintai/chiba_eki/matsudo_matsudo-eki/"},
+  {rank:68, name:"町田",           line:"小田急線",                     score:198, lat:35.541944,lng:139.445556,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/machida_machida-eki/"},
+  {rank:69, name:"高円寺",         line:"JR中央線",                     score:197, lat:35.705389,lng:139.649861,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/suginami_ku_koenji-eki/"},
+  {rank:70, name:"日吉",           line:"東急東横線",                   score:193, lat:35.553056,lng:139.646778,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/yokohama_kohoku_ku_hiyoshi-eki/"},
+  {rank:71, name:"研究学園",       line:"つくばエクスプレス",           score:191, lat:36.082136,lng:140.082406,pref:"茨城県",url:"https://sumaity.com/chintai/ibaraki_eki/tsukuba_kenkyugakuen-eki/"},
+  {rank:71, name:"高輪ゲートウェイ",line:"JR山手線",                   score:191, lat:35.6355,lng:139.7407,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/minato_ku_takanawagateway-eki/"},
+  {rank:73, name:"江ノ島",         line:"江ノ島電鉄線",                 score:189, lat:35.311111,lng:139.4875,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/fujisawa_enoshima-eki/"},
+  {rank:73, name:"大井町",         line:"JR京浜東北線",                 score:189, lat:35.606544,lng:139.734656,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/shinagawa_ku_oimachi-eki/"},
+  {rank:75, name:"新橋",           line:"JR山手線",                     score:188, lat:35.666389,lng:139.758056,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/minato_ku_shimbashi-eki/"},
+  {rank:76, name:"青山一丁目",     line:"東京メトロ銀座線",             score:184, lat:35.672922,lng:139.724278,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/minato_ku_aoyamaitchome-eki/"},
+  {rank:77, name:"府中",           line:"京王線",                       score:183, lat:35.672111,lng:139.480556,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/fuchu_fuchu-eki/"},
+  {rank:78, name:"戸塚",           line:"JR東海道本線",                 score:181, lat:35.400556,lng:139.534167,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/yokohama_totsuka_ku_totsuka-eki/"},
+  {rank:79, name:"越谷レイクタウン",line:"JR武蔵野線",                  score:179, lat:35.876289,lng:139.822525,pref:"埼玉県",url:"https://sumaity.com/chintai/saitama_eki/koshigaya_koshigayalaketown-eki/"},
+  {rank:80, name:"小田原",         line:"JR東海道本線",                 score:176, lat:35.255833,lng:139.155556,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/odawara_odawara-eki/"},
+  {rank:81, name:"錦糸町",         line:"JR総武線",                     score:174, lat:35.696667,lng:139.813889,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/sumida_ku_kinshicho-eki/"},
+  {rank:82, name:"国分寺",         line:"JR中央線",                     score:170, lat:35.70025,lng:139.48025,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/kokubunji_kokubunji-eki/"},
+  {rank:83, name:"原宿",           line:"JR山手線",                     score:169, lat:35.670222,lng:139.702667,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/shibuya_ku_harajuku-eki/"},
+  {rank:84, name:"たまプラーザ",   line:"東急田園都市線",               score:166, lat:35.577417,lng:139.558444,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/yokohama_aoba_ku_tamaplaza-eki/"},
+  {rank:85, name:"学芸大学",       line:"東急東横線",                   score:164, lat:35.628973,lng:139.685382,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/meguro_ku_gakugeidaigaku-eki/"},
+  {rank:86, name:"日本橋",         line:"東京メトロ銀座線",             score:163, lat:35.6822,lng:139.774578,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/chuo_ku_nihombashi-eki/"},
+  {rank:87, name:"代々木",         line:"JR山手線",                     score:162, lat:35.683056,lng:139.702083,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/shibuya_ku_yoyogi-eki/"},
+  {rank:88, name:"新百合ヶ丘",     line:"小田急線",                     score:161, lat:35.603753,lng:139.507656,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/kawasaki_asao_ku_shinyurigaoka-eki/"},
+  {rank:89, name:"後楽園",         line:"東京メトロ丸ノ内線",           score:158, lat:35.707339,lng:139.751303,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/bunkyo_ku_korakuen-eki/"},
+  {rank:89, name:"相模大野",       line:"小田急線",                     score:158, lat:35.531944,lng:139.437778,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/sagamihara_minami_ku_sagamiono-eki/"},
+  {rank:89, name:"目白",           line:"JR山手線",                     score:158, lat:35.721194,lng:139.706583,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/toshima_ku_mejiro-eki/"},
+  {rank:92, name:"浅草",           line:"都営浅草線",                   score:154, lat:35.711944,lng:139.798333,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/taito_ku_tsukubaexpress-sen-asakusa-eki/"},
+  {rank:93, name:"押上",           line:"東京メトロ半蔵門線",           score:151, lat:35.710611,lng:139.813194,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/sumida_ku_oshiage-eki/"},
+  {rank:93, name:"五反田",         line:"JR山手線",                     score:151, lat:35.62645,lng:139.7234,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/shinagawa_ku_gotanda-eki/"},
+  {rank:93, name:"センター北",     line:"横浜市営地下鉄ブルーライン",   score:151, lat:35.553472,lng:139.5785,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/yokohama_tsuzuki_ku_centerkita-eki/"},
+  {rank:96, name:"川口",           line:"JR京浜東北線",                 score:150, lat:35.801944,lng:139.7175,pref:"埼玉県",url:"https://sumaity.com/chintai/saitama_eki/kawaguchi_kawaguchi-eki/"},
+  {rank:97, name:"新越谷",         line:"東武伊勢崎線",                 score:149, lat:35.875,lng:139.7897,pref:"埼玉県",url:"https://sumaity.com/chintai/saitama_eki/koshigaya_shinkoshigaya-eki/"},
+  {rank:97, name:"広尾",           line:"東京メトロ日比谷線",           score:149, lat:35.652189,lng:139.722228,pref:"東京都",url:"https://sumaity.com/chintai/tokyo_eki/shibuya_ku_hiroo-eki/"},
+  {rank:97, name:"南浦和",         line:"JR京浜東北線",                 score:149, lat:35.847681,lng:139.66915,pref:"埼玉県",url:"https://sumaity.com/chintai/saitama_eki/saitama_minami_ku_minamiurawa-eki/"},
+  {rank:100,name:"上大岡",         line:"京浜急行本線",                 score:142, lat:35.409208,lng:139.596598,pref:"神奈川県",url:"https://sumaity.com/chintai/kanagawa_eki/yokohama_konan_ku_kamiooka-eki/"},
+];
+
+const maxScore = 1657;
+// 1位:ゴールド / 2位:シルバー / 3位:ブロンズ / 4-10位:オレンジ / 11-30位:薄オレンジ / 31-50位:グレー / 51-100位:薄グレー
+function getColor(r){return r===1?'#E8A020':r===2?'#9BA5AD':r===3?'#C07444':r<=10?'#F5720A':r<=30?'#FFAA60':'#696969'}
+function getSize(r){return 13}
+function getBadge(r){return r===1?'rb1':r===2?'rb2':r===3?'rb3':r<=10?'rb10':r<=30?'rb30':'rbr'}
+
+/* 凡例の開閉（スマホ用） */
+let legendOpen = window.innerWidth >= 768;
+function toggleLegend() {
+  legendOpen = !legendOpen;
+  document.getElementById('legendBody').classList.toggle('hidden', !legendOpen);
+  document.getElementById('ltoggle').classList.toggle('closed', !legendOpen);
+}
+// 初期状態：スマホは折りたたみ
+(function() {
+  if (window.innerWidth < 768) {
+    document.getElementById('legendBody').classList.add('hidden');
+    document.getElementById('ltoggle').classList.add('closed');
+    legendOpen = false;
+  }
+})();
+
+/* サイドバー開閉（PC） */
+let sidebarOpen = true;
+function toggleSidebar() {
+  sidebarOpen = !sidebarOpen;
+  const sheet  = document.getElementById('sheet');
+  const mapEl  = document.getElementById('map');
+  const btn    = document.getElementById('sidebarToggle');
+  const stats  = document.querySelector('.stats-bar');
+  const SW = 360; // サイドバー幅(px)
+
+  if (sidebarOpen) {
+    sheet.classList.remove('sidebar-closed');
+    stats.classList.remove('sidebar-closed');
+    btn.classList.add('open');
+    // マップ位置をアニメーションと同期してJSで動かす
+    mapEl.style.transition = 'left .3s cubic-bezier(.4,0,.2,1)';
+    mapEl.style.left = SW + 'px';
+  } else {
+    sheet.classList.add('sidebar-closed');
+    stats.classList.add('sidebar-closed');
+    btn.classList.remove('open');
+    mapEl.style.transition = 'left .3s cubic-bezier(.4,0,.2,1)';
+    mapEl.style.left = '0px';
+  }
+
+  // アニメーション中ずっと invalidateSize を呼び続ける
+  const duration = 350;
+  const step = 16;
+  let elapsed = 0;
+  const ticker = setInterval(() => {
+    map.invalidateSize({ animate: false });
+    elapsed += step;
+    if (elapsed >= duration) {
+      clearInterval(ticker);
+      map.invalidateSize({ animate: false });
+    }
+  }, step);
+}
+
+/* お気に入りをポップアップから操作するグローバル関数（load後に上書き） */
+window.toggleFavByKey = function(key) { /* load後に定義 */ };
+
+/* Sheet toggle */
+let sheetOpen=false;
+function toggleSheet(){sheetOpen?closeSheet():openSheet()}
+function openSheet(){
+  sheetOpen=true;
+  document.getElementById('sheet').classList.add('visible');
+  document.getElementById('backdrop').classList.add('visible');
+  document.getElementById('ticon').classList.add('open');
+  document.getElementById('tlabel').textContent='閉じる';
+}
+function closeSheet(){
+  sheetOpen=false;
+  document.getElementById('sheet').classList.remove('visible');
+  document.getElementById('backdrop').classList.remove('visible');
+  document.getElementById('ticon').classList.remove('open');
+  document.getElementById('tlabel').textContent='絞り込み・ランキングを見る';
+}
+
+/* Init map after everything loads */
+window.addEventListener('load', function() {
+  const map = L.map('map', {
+    center: [35.65, 139.70],
+    zoom: 10,
+    zoomControl: false,
+    tap: true
+  });
+  window._map = map; // コンソールから map.getZoom() で確認可能
+
+  L.control.zoom({position:'bottomright'}).addTo(map);
+
+  /* タイルレイヤー: GSI（国土地理院）- 日本政府提供・制限なし */
+  L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>',
+    maxZoom: 18
+  }).addTo(map);
+
+  /* お気に入り管理（マーカー生成前に定義） */
+  const favorites = new Set();
+  function favKey(s) { return s.rank + '_' + s.name; }
+  let _animKey = null, _animActivate = false;
+
+  /* クリックで開いたポップアップがある間はホバーを無効にするフラグ */
+  let anyClickedOpen = false;
+
+  /* Markers — zIndexOffset で高順位が前面に来るよう設定 */
+  const markers = {};
+  stations.forEach(s => {
+    const r = getSize(s.rank), col = getColor(s.rank);
+    const textCol = s.rank <= 10 ? '#fff' : '#fff';
+    const borderW = s.rank <= 3 ? '3.5px' : '2.5px';
+    const initZoom = map.getZoom();
+    const initR = initZoom >= 13 && s.rank > 10 ? getSize(3) : getSize(s.rank);
+    const icon = L.divIcon({
+      html: `<div style="
+        width:${initR*2}px;height:${initR*2}px;background:${col};
+        border:${borderW} solid #fff;
+        border-radius:50%;
+        box-shadow:0 0 0 1.5px ${col}, 0 3px ${s.rank<=3?14:8}px rgba(0,0,0,0.35);
+        display:flex;align-items:center;justify-content:center;
+        font-family:'Noto Sans JP',sans-serif;font-size:${initR<=9?10:13}px;color:${textCol};font-weight:bold;
+        line-height:1;padding:0;
+      ">${s.rank}</div>`,
+      className:'', iconSize:[initR*2,initR*2], iconAnchor:[initR,initR], popupAnchor:[0,-(initR+6)]
+    });
+    const popup = `<div class="popup-inner">
+      <div class="popup-head" style="background:${col}">
+        <div class="popup-rank">${s.rank}位</div>
+        <div style="flex:1"><div class="popup-station">${s.name}</div><div class="popup-line">${s.line}</div></div>
+        <button onclick="toggleFavByKey('${s.rank}_${s.name}')" id="popfav_${(s.rank+'_'+s.name).replace(/[\s\/]/g,'')}" style="background:none;border:none;cursor:pointer;font-size:24px;color:rgba(255,255,255,0.4);padding:0 0 0 6px;line-height:1;transition:color .2s,transform .2s,text-shadow .2s;flex-shrink:0" title="お気に入り">★</button>
+      </div>
+      <div class="popup-body">
+        <div class="popup-score-label">Score</div>
+        <div><span class="popup-score-big">${s.score.toLocaleString()}</span><span class="popup-score-unit">pt</span></div>
+        ${s.url ? `<a href="${s.url}" target="_blank" rel="noopener" style="display:block;margin-top:10px;padding:6px 10px;background:var(--orange,#F5720A);color:#fff;border-radius:6px;font-size:11px;font-weight:700;text-align:center;text-decoration:none;font-family:'Noto Sans JP',sans-serif;">賃貸物件を見る →</a>` : ''}
+      </div></div>`;
+    const m = L.marker([s.lat,s.lng], { icon, zIndexOffset: (101 - s.rank) * 10 }).addTo(map);
+
+    // popupをbindせず手動管理
+    const popupLayer = L.popup({ maxWidth:240, autoClose:false, closeOnClick:false })
+      .setLatLng([s.lat, s.lng])
+      .setContent(popup);
+
+    let clickedOpen = false;
+    let isHoverOpen = false;
+
+    function openMyPopup() {
+      popupLayer.addTo(map);
+      // ★状態を反映
+      const key = s.rank + '_' + s.name;
+      const popBtn = document.getElementById('popfav_' + key.replace(/[\s\/]/g,''));
+      if (popBtn) {
+        const isFav = favorites.has(key);
+        popBtn.style.color      = isFav ? '#FFD700' : 'rgba(255,255,255,0.4)';
+        popBtn.style.textShadow = isFav ? '0 0 8px rgba(255,215,0,0.8)' : 'none';
+        popBtn.style.transform  = isFav ? 'scale(1.2)' : 'scale(1)';
+      }
+    }
+
+    function closeMyPopup() {
+      if (map.hasLayer(popupLayer)) map.removeLayer(popupLayer);
+    }
+
+    m.on('mouseover', function() {
+      if (!anyClickedOpen) {
+        isHoverOpen = true;
+        openMyPopup();
+      }
+    });
+    m.on('mouseout', function() {
+      if (!clickedOpen) {
+        isHoverOpen = false;
+        closeMyPopup();
+      }
+    });
+    m.on('click', function(e) {
+      L.DomEvent.stopPropagation(e);
+      if (clickedOpen) return; // 同一マーカー再クリックは無視
+      // 自分以外の全ポップアップを閉じる
+      stations.forEach(s2 => {
+        const mk = markers[s2.rank+'_'+s2.name];
+        if (mk && mk._myClose && mk !== m) mk._myClose();
+      });
+      clickedOpen = true;
+      anyClickedOpen = true;
+      // ホバーで既に表示中の場合は再表示不要（チラつき防止）
+      if (!isHoverOpen) openMyPopup();
+    });
+
+    // 外部から閉じるための関数を登録
+    m._myClose = function() {
+      clickedOpen = false;
+      isHoverOpen = false;
+      anyClickedOpen = false;
+      closeMyPopup();
+    };
+
+    // 外部からクリック状態で開くための関数
+    m._myOpen = function() {
+      clickedOpen = true;
+      anyClickedOpen = true;
+      openMyPopup();
+    };
+
+    markers[s.rank+'_'+s.name] = m;
+  });
+
+  /* フィルター */
+  let currentRankFilter = 'all';
+  let currentPrefFilter = 'all';
+
+  function toggleFav(s) {
+    const key = favKey(s);
+    if (favorites.has(key)) {
+      favorites.delete(key);
+    } else {
+      favorites.add(key);
+    }
+    const isFav = favorites.has(key);
+
+    // ポップアップ内の★ボタン色を更新
+    const popBtn = document.getElementById('popfav_' + key.replace(/[\s\/]/g,''));
+    if (popBtn) {
+      popBtn.style.color      = isFav ? '#FFD700' : 'rgba(255,255,255,0.4)';
+      popBtn.style.textShadow = isFav ? '0 0 8px rgba(255,215,0,0.8)' : 'none';
+      popBtn.style.transform  = isFav ? 'scale(1.2)' : 'scale(1)';
+    }
+
+    // ★フィルター中にお気に入り解除した場合はマーカーとポップアップを即非表示
+    if (currentRankFilter === 'fav' && !isFav) {
+      const mk = markers[key];
+      if (mk && mk._myClose) mk._myClose();
+      if (mk && map.hasLayer(mk)) map.removeLayer(mk);
+    }
+
+    updateMarkerIcon(s);
+    renderList();
+  }
+
+  function updateMarkerIcon(s) {
+    const key = favKey(s);
+    const m = markers[key];
+    if (!m) return;
+    const isFav = favorites.has(key);
+    const z = map.getZoom();
+    const col = getColor(s.rank);
+    const borderW = s.rank <= 3 ? '3.5px' : '2.5px';
+
+    // 画面内の表示中マーカー数をカウント
+    const bounds = map.getBounds();
+    const visibleCount = stations.filter(s2 => {
+      if (!map.hasLayer(markers[favKey(s2)])) return false;
+      return bounds.contains([s2.lat, s2.lng]);
+    }).length;
+
+    // 拡大時（zoom13以上）は11位以降もサイズを3-10位と同じに
+    const r = z >= 13 && s.rank > 10 ? getSize(3) : getSize(s.rank);
+    const textCol = s.rank <= 10 ? '#fff' : '#fff';
+
+    const icon = isFav
+      ? L.divIcon({
+          html: `<div class="star-marker" style="width:${r*2+8}px;height:${r*2+8}px;color:#FFD700;font-size:${r*2+6}px;">★</div>`,
+          className:'', iconSize:[r*2+8,r*2+8], iconAnchor:[r+4,r+4], popupAnchor:[0,-(r+10)]
+        })
+      : L.divIcon({
+          html: `<div style="
+            width:${r*2}px;height:${r*2}px;background:${col};
+            border:${borderW} solid #fff;border-radius:50%;
+            box-shadow:0 0 0 1.5px ${col}, 0 3px ${s.rank<=3?14:8}px rgba(0,0,0,0.35);
+            display:flex;align-items:center;justify-content:center;
+            font-family:'Noto Sans JP',sans-serif;font-size:${r<=9?10:13}px;color:${textCol};font-weight:bold;
+            line-height:1;padding:0;
+          ">${s.rank}</div>`,
+          className:'', iconSize:[r*2,r*2], iconAnchor:[r,r], popupAnchor:[0,-(r+6)]
+        });
+    m.setIcon(icon);
+  }
+
+  // 地図の空白クリックで全ポップアップを閉じる
+  map.on('click', function() {
+    stations.forEach(s => {
+      const mk = markers[s.rank+'_'+s.name];
+      if (mk && mk._myClose) mk._myClose();
+    });
+  });
+
+  // ズーム・移動終了時に全マーカーのアイコンを更新
+  map.on('zoomend moveend', function() {
+    stations.forEach(s => updateMarkerIcon(s));
+  });
+
+  function matchesFilters(s) {
+    const rankOk = currentRankFilter==='top10' ? s.rank<=10
+                 : currentRankFilter==='top30' ? s.rank<=30
+                 : currentRankFilter==='top50' ? s.rank<=50
+                 : currentRankFilter==='fav'   ? favorites.has(favKey(s))
+                 : true;
+    const prefOk = currentPrefFilter==='all' ? true : s.pref===currentPrefFilter;
+    return rankOk && prefOk;
+  }
+
+  function applyMarkers() {
+    stations.forEach(s => {
+      const m = markers[favKey(s)];
+      if (!m) return;
+      if (matchesFilters(s)) {
+        if (!map.hasLayer(m)) m.addTo(map);
+      } else {
+        if (map.hasLayer(m)) { if(m._myClose) m._myClose(); map.removeLayer(m); }
+      }
+    });
+  }
+
+  /* List */
+  function renderList() {
+    const list = document.getElementById('rlist');
+    const countEl = document.getElementById('rlistCount');
+    list.innerHTML = '';
+    const data = stations.filter(s => matchesFilters(s));
+
+    // カウントアニメーション（returnしない）
+    if (countEl) {
+      const newCount = data.length;
+      const currentCount = parseInt(countEl.dataset.count) || 0;
+      countEl.dataset.count = newCount;
+      if (currentCount !== newCount) {
+        const diff = newCount - currentCount;
+        const steps = Math.min(Math.abs(diff), 30);
+        const duration = 400;
+        const interval = duration / steps;
+        let current = currentCount;
+        let step = 0;
+        const timer = setInterval(() => {
+          step++;
+          current = Math.round(currentCount + diff * (step / steps));
+          countEl.textContent = current + '駅';
+          if (step >= steps) {
+            clearInterval(timer);
+            countEl.textContent = newCount + '駅';
+          }
+        }, interval);
+      } else {
+        countEl.textContent = newCount + '駅';
+      }
+    }
+
+    if (currentRankFilter === 'fav' && data.length === 0) {
+      list.innerHTML = '<div style="padding:24px 16px;text-align:center;color:#aaa;font-size:13px;">★ をタップして<br>お気に入りに追加してください</div>';
+      return;
+    }
+
+    data.forEach(s => {
+      const key = favKey(s);
+      const isFav = favorites.has(key);
+      const el = document.createElement('div');
+      el.className = 'ritem';
+      el.innerHTML = `
+        <div class="rbadge ${getBadge(s.rank)}">${s.rank}</div>
+        <div class="rinfo">
+          <div class="rname">${s.name}</div>
+          <div class="rline">${s.line}</div>
+          <div class="sbwrap">
+            <div class="sbar"><div class="sbarfill" style="width:${(s.score/maxScore*100).toFixed(1)}%"></div></div>
+            <span class="sval">${s.score}</span>
+          </div>
+        </div>
+        <button class="fav-btn ${isFav?'active':''}" title="お気に入り">★</button>`;
+
+      // リスト行クリック（★ボタン以外）
+      el.addEventListener('click', (e) => {
+        if (e.target.classList.contains('fav-btn')) return;
+        document.querySelectorAll('.ritem.active').forEach(e=>e.classList.remove('active'));
+        el.classList.add('active');
+        if(window.innerWidth<768) closeSheet();
+        const m = markers[key];
+        if(m){ map.flyTo([s.lat,s.lng],14,{duration:1}); setTimeout(()=>{ stations.forEach(s2=>{const mk=markers[s2.rank+'_'+s2.name];if(mk&&mk._myClose)mk._myClose();}); if(m._myOpen)m._myOpen(); },1000); }
+      });
+
+      // ★ボタンクリック
+      el.querySelector('.fav-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        _animKey = key;
+        _animActivate = !favorites.has(key);
+        toggleFav(s);
+      });
+
+      list.appendChild(el);
+      if (key === _animKey) {
+        const btn = el.querySelector('.fav-btn');
+        void btn.offsetWidth;
+        btn.classList.add(_animActivate ? 'fav-pop' : 'fav-unpop');
+        _animKey = null;
+      }
+    });
+  }
+
+  /* お気に入りをポップアップから操作するグローバル関数（スコープ内で定義） */
+  window.toggleFavByKey = function(key) {
+    const s = stations.find(s => (s.rank+'_'+s.name) === key);
+    if (!s) return;
+    const willActivate = !favorites.has(key);
+    if (favorites.has(key)) {
+      favorites.delete(key);
+    } else {
+      favorites.add(key);
+    }
+    const isFav = favorites.has(key);
+    // ポップアップ内の★ボタン色を更新
+    const popBtn = document.getElementById('popfav_' + key.replace(/[\s\/]/g,''));
+    if (popBtn) {
+      popBtn.classList.remove('fav-pop','fav-unpop');
+      void popBtn.offsetWidth;
+      popBtn.classList.add(willActivate ? 'fav-pop' : 'fav-unpop');
+      popBtn.style.color      = isFav ? '#FFD700' : 'rgba(255,255,255,0.4)';
+      popBtn.style.textShadow = isFav ? '0 0 8px rgba(255,215,0,0.8)' : 'none';
+      popBtn.style.transform  = isFav ? 'scale(1.2)' : 'scale(1)';
+    }
+    // ★フィルター中にお気に入り解除した場合はマーカーとポップアップを即非表示
+    if (currentRankFilter === 'fav' && !isFav) {
+      const mk = markers[key];
+      if (mk && mk._myClose) mk._myClose();
+      if (mk && map.hasLayer(mk)) map.removeLayer(mk);
+    }
+    updateMarkerIcon(s);
+    renderList();
+  };
+
+  window.filterList = function(type, btn){
+    document.querySelectorAll('.fbtn:not(.pref)').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentRankFilter = type;
+    applyMarkers();
+    renderList();
+  };
+
+  window.filterPref = function(pref, btn){
+    document.querySelectorAll('.fbtn.pref').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentPrefFilter = pref;
+    applyMarkers();
+    renderList();
+    // 都道府県選択時はその範囲にズーム
+    if(pref !== 'all'){
+      const targets = stations.filter(s=>s.pref===pref);
+      if(targets.length){
+        const lats = targets.map(s=>s.lat), lngs = targets.map(s=>s.lng);
+        map.fitBounds([[Math.min(...lats)-0.05,Math.min(...lngs)-0.05],[Math.max(...lats)+0.05,Math.max(...lngs)+0.05]]);
+      }
+    } else {
+      if(initialCenter){
+        map.setView(initialCenter, 10);
+      } else {
+        map.setView([35.65,139.70],10);
+      }
+    }
+  };
+
+  renderList();
+  window.addEventListener('resize', ()=>map.invalidateSize());
+
+  // PC表示時の初期マップ位置を設定
+  let initialCenter = null;
+  if (window.innerWidth >= 768) {
+    document.getElementById('map').style.left = '360px';
+    map.invalidateSize({ animate:false });
+    // サイドバー320px分だけ中心を左にずらして画面中央に見えるよう補正
+    const offsetPx = 360;
+    const centerPx = map.latLngToContainerPoint([35.65, 139.70]);
+    const newCenter = map.containerPointToLatLng([centerPx.x + offsetPx, centerPx.y]);
+    map.setView(newCenter, 10, { animate: false });
+    initialCenter = map.getCenter();
+  }
+
+  // 凡例をズームボタンのすぐ上に動的配置
+  function positionLegend() {
+    const zoom = document.querySelector('.leaflet-control-zoom');
+    const legend = document.querySelector('.legend');
+    if (!zoom || !legend) return;
+    const zoomRect = zoom.getBoundingClientRect();
+    const gap = 10;
+    const legendH = legend.offsetHeight;
+    const bottom = window.innerHeight - zoomRect.top + gap;
+    legend.style.bottom = bottom + 'px';
+    legend.style.opacity = '1';
+  }
+  setTimeout(positionLegend, 300);
+  window.addEventListener('resize', positionLegend);
+});
+</script>
+</body>
+</html>
